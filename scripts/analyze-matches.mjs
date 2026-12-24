@@ -41,6 +41,9 @@ try {
   if (!Array.isArray(history.records)) {
     throw new Error("data/history.json must contain a records array");
   }
+  if (!Array.isArray(history.runs)) {
+    history.runs = [];
+  }
 } catch (error) {
   if (error?.code !== "ENOENT") {
     throw error;
@@ -148,12 +151,17 @@ try {
   });
   await page.waitForTimeout(2_000);
   const aiScoreText = (await page.locator("body").innerText()).trim();
-  if (isChallengePage(aiScoreText) || aiScoreText.length < 100) {
-    throw new Error("AiScore did not provide readable public football information");
-  }
   const aiScoreScreenshot = `${outputDir}/aiscore-page.png`;
   await page.screenshot({ path: aiScoreScreenshot, fullPage: true });
   result.aiScoreScreenshot = aiScoreScreenshot;
+  if (isChallengePage(aiScoreText)) {
+    throw new Error(
+      "AiScore displayed a security verification page; stats analysis stopped without bypassing it.",
+    );
+  }
+  if (aiScoreText.length < 100) {
+    throw new Error("AiScore did not provide readable public football information");
+  }
 
   const prompt = [
     "Analyze public football fixture information from BetPawa and the AiScore page.",
@@ -342,6 +350,18 @@ try {
 }
 
 history.updatedAt = new Date().toISOString();
+history.runs.unshift({
+  id: process.env.GITHUB_RUN_ID ?? result.createdAt,
+  date: todayEAT,
+  status: result.success ? "success" : "failed",
+  matchesCount: result.analysis?.matches?.length ?? 0,
+  error: result.error,
+  runUrl:
+    process.env.GITHUB_SERVER_URL && process.env.GITHUB_REPOSITORY && process.env.GITHUB_RUN_ID
+      ? `${process.env.GITHUB_SERVER_URL}/${process.env.GITHUB_REPOSITORY}/actions/runs/${process.env.GITHUB_RUN_ID}`
+      : null,
+});
+history.runs = history.runs.slice(0, 100);
 await fs.writeFile(historyPath, JSON.stringify(history, null, 2));
 await fs.writeFile(
   `${outputDir}/history.json`,
@@ -371,9 +391,9 @@ if (telegramToken && telegramChatId) {
     }
   }
   if (!messages.length) {
-    messages.push(
-      `AI Betsli: hakuna chaguo jipya la odds 1.25+ leo. Mechi zilizosubiriwa: ${pendingCount(history)}.`,
-    );
+    messages.push(result.error
+      ? `AI Betsli: uchambuzi umesimama. ${result.error}`
+      : `AI Betsli: hakuna chaguo jipya la odds 1.25+ leo. Mechi zilizosubiriwa: ${pendingCount(history)}.`);
   }
 
   result.telegramStatus = "sending";

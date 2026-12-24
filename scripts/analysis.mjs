@@ -181,6 +181,10 @@ export function isChallengePage(text) {
   return (
     normalized.includes("captcha") ||
     normalized.includes("verify you are human") ||
+    normalized.includes("security verification") ||
+    normalized.includes("performing security verification") ||
+    normalized.includes("security service to protect") ||
+    normalized.includes("cloudflare") ||
     normalized.includes("access denied") ||
     normalized.includes("unusual traffic")
   );

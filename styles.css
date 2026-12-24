@@ -325,6 +325,35 @@ h1 span {
   margin-top: 30px;
 }
 
+.run-status {
+  margin-bottom: 12px;
+}
+
+.run-status:empty {
+  display: none;
+}
+
+.run-status-card {
+  padding: 12px 14px;
+  border: 1px solid #30435b;
+  border-radius: 10px;
+  background: #101a2a;
+  color: #b6c4d2;
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+.run-status-card.failed {
+  border-color: rgb(255 154 154 / 40%);
+  color: #ffc1c1;
+}
+
+.run-status-card a {
+  display: inline-block;
+  margin-left: 7px;
+  color: var(--mint);
+}
+
 .history-card {
   display: grid;
   grid-template-columns: minmax(180px, 1fr) minmax(170px, 0.9fr) auto;

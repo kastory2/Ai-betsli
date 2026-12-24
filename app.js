@@ -64,6 +64,7 @@ async function loadHistory() {
   const todayList = document.querySelector("#today-list");
   const historyList = document.querySelector("#history-list");
   const updatedAt = document.querySelector("#updated-at");
+  const runStatus = document.querySelector("#run-status");
 
   try {
     const response = await fetch("./data/history.json", { cache: "no-store" });
@@ -83,6 +84,7 @@ async function loadHistory() {
       timeZone: "Africa/Dar_es_Salaam",
     }).format(new Date());
     const todaysMatches = sorted.filter((record) => record.date === today);
+    const latestRun = Array.isArray(data.runs) ? data.runs[0] : null;
 
     todayList.innerHTML = todaysMatches.length
       ? todaysMatches.map(renderCard).join("")
@@ -90,6 +92,9 @@ async function loadHistory() {
     historyList.innerHTML = sorted.length
       ? sorted.map(renderCard).join("")
       : '<p class="state-message">Historia itaonekana baada ya workflow ya kila siku kuendesha.</p>';
+    runStatus.innerHTML = latestRun
+      ? `<div class="run-status-card ${latestRun.status === "failed" ? "failed" : ""}">Uchambuzi wa mwisho: ${latestRun.status === "failed" ? "umesimama" : "umekamilika"} · ${escapeHtml(latestRun.date)} · Mechi zilizochaguliwa: ${escapeHtml(latestRun.matchesCount)}${latestRun.error ? `<br>${escapeHtml(latestRun.error)}` : ""}${latestRun.runUrl ? ` <a href="${escapeHtml(latestRun.runUrl)}" target="_blank" rel="noreferrer">Fungua run/artifact</a>` : ""}</div>`
+      : "";
 
     updatedAt.textContent = data.updatedAt
       ? `Imesasishwa ${new Date(data.updatedAt).toLocaleString("sw-TZ", { timeZone: "Africa/Dar_es_Salaam" })} EAT`

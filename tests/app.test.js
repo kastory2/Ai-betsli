@@ -6,6 +6,7 @@ test("dashboard no longer contains demo match labels", async () => {
   const html = await fs.readFile(new URL("../index.html", import.meta.url), "utf8");
   assert.match(html, /Gemini huchambua mechi/i);
   assert.match(html, /HAIINGII · HAIWEKI DAU/i);
+  assert.match(html, /id="run-status"/);
 });
 
 test("workflow uses the repository BROWSERLESS_TOKEN secret", async () => {

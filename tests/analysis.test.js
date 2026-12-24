@@ -84,6 +84,7 @@ test("rejects malformed or incomplete Gemini JSON", () => {
 
 test("stops when the page presents bot verification", () => {
   assert.equal(isChallengePage("Please verify you are human"), true);
+  assert.equal(isChallengePage("Performing security verification by Cloudflare"), true);
   assert.equal(isChallengePage("Arsenal vs Chelsea"), false);
 });
 
