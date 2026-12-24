@@ -6,7 +6,7 @@
     <meta name="theme-color" content="#101a2b">
     <meta
       name="description"
-      content="Dashibodi ya mfano ya taarifa za mechi na odds kwa madhumuni ya taarifa pekee."
+      content="BetPawa guest-mode betslip automation and screenshot dashboard."
     >
     <link rel="icon" href="data:,">
     <title>AI Betsli — Taarifa za Mechi</title>
@@ -19,17 +19,19 @@
         <span class="brand-mark" aria-hidden="true">B</span>
         <span>AI <strong>Betsli</strong></span>
       </a>
-      <span class="demo-badge"><span aria-hidden="true"></span> DATA YA MFANO</span>
+      <a class="demo-badge" href="https://github.com/kastory2/Ai-betsli/actions/workflows/generate-betslip.yml" target="_blank" rel="noreferrer">
+        <span aria-hidden="true"></span> BETPAWA · GUEST MODE
+      </a>
     </header>
 
     <main>
       <section class="hero" aria-labelledby="page-title">
         <div class="hero-copy">
-          <p class="eyebrow">DASHIBODI YA TAARIFA</p>
-          <h1 id="page-title">Mechi na odds,<br><span>kwa muhtasari.</span></h1>
+          <p class="eyebrow">BETSLIP AUTOMATION</p>
+          <h1 id="page-title">Mechi halisi,<br><span>betslip halisi.</span></h1>
           <p class="hero-description">
-            Chunguza ratiba na odds za mfano katika sehemu moja.
-            Taarifa hizi si ushauri wala utabiri wa matokeo.
+            Tumia GitHub Actions kutengeneza betslip ya BetPawa bila kuingia
+            kwenye akaunti na bila kuweka dau.
           </p>
         </div>
         <div class="hero-art" aria-hidden="true">
@@ -41,44 +43,41 @@
         </div>
       </section>
 
-      <section class="filters-panel" aria-label="Chuja mechi">
+      <section class="real-panel" aria-labelledby="automation-title">
         <div class="section-heading">
           <div>
-            <p class="eyebrow">TAFUTA UNACHOHITAJI</p>
-            <h2>Mechi za mfano</h2>
+            <p class="eyebrow">BETPAWA · GUEST MODE</p>
+            <h2 id="automation-title">Tengeneza betslip halisi</h2>
           </div>
-          <span id="match-count" class="match-count" aria-live="polite"></span>
+          <span class="match-count">HAIWEKI BETI</span>
         </div>
-        <form id="filters" class="filters">
-          <label class="search-field">
-            <span class="field-label">Timu</span>
-            <span class="input-wrap">
-              <span class="search-icon" aria-hidden="true">⌕</span>
-              <input id="team-search" name="team" type="search" placeholder="Tafuta timu..." autocomplete="off">
-            </span>
-          </label>
-          <label>
-            <span class="field-label">Tarehe</span>
-            <input id="date-filter" name="date" type="date">
-          </label>
-          <label>
-            <span class="field-label">Mashindano</span>
-            <select id="competition-filter" name="competition">
-              <option value="">Mashindano yote</option>
-            </select>
-          </label>
-          <button id="clear-filters" class="clear-button" type="button">Futa vichujio</button>
-        </form>
-      </section>
-
-      <section class="matches-section" aria-labelledby="matches-title">
-        <div class="list-heading">
-          <h2 id="matches-title">Ratiba</h2>
-          <span class="odds-caption">Odds za mfano · 1 / X / 2</span>
-        </div>
-        <div id="match-list" class="match-list" aria-live="polite">
-          <p class="state-message">Inapakia ratiba...</p>
-        </div>
+        <ol class="steps">
+          <li>
+            <span>1</span>
+            <div>
+              <strong>Fungua GitHub Actions</strong>
+              <p>Chagua workflow ya BetPawa.</p>
+            </div>
+          </li>
+          <li>
+            <span>2</span>
+            <div>
+              <strong>Weka mechi halisi</strong>
+              <p>Tuma JSON yenye jina la timu, timu pinzani na market.</p>
+            </div>
+          </li>
+          <li>
+            <span>3</span>
+            <div>
+              <strong>Pakua matokeo</strong>
+              <p>Artifact ina booking code, share link, screenshot na hitilafu.</p>
+            </div>
+          </li>
+        </ol>
+        <pre class="json-example" aria-label="Mfano wa ingizo">[{"home":"Simba SC","away":"Yanga SC","market":"1"}]</pre>
+        <a class="action-button" href="https://github.com/kastory2/Ai-betsli/actions/workflows/generate-betslip.yml" target="_blank" rel="noreferrer">
+          Fungua Workflow
+        </a>
       </section>
 
       <aside class="notice" aria-label="Taarifa muhimu">
@@ -92,7 +91,7 @@
 
     <footer>
       <span>AI Betsli</span>
-      <span>Data ya majaribio — si odds za moja kwa moja.</span>
+      <span>Guest mode — hakuna stake au login.</span>
     </footer>
   </body>
 </html>
