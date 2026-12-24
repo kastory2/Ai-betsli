@@ -6,6 +6,7 @@ import {
   isShareUrl,
   parseGeminiMatches,
 } from "../scripts/analysis.mjs";
+import fs from "node:fs/promises";
 
 test("parses Gemini match summaries and includes a non-prediction disclaimer", () => {
   const analysis = parseGeminiMatches(
@@ -47,4 +48,12 @@ test("extracts only labelled booking codes and share-style links", () => {
   assert.equal(extractBookingCode("ARSENAL BETSLIP"), null);
   assert.equal(isShareUrl("https://betpawa.co.tz/share/AB123456"), true);
   assert.equal(isShareUrl("https://betpawa.co.tz/"), false);
+});
+
+test("uses a current Gemini model as the default", async () => {
+  const script = await fs.readFile(
+    new URL("../scripts/analyze-matches.mjs", import.meta.url),
+    "utf8",
+  );
+  assert.match(script, /GEMINI_MODEL \?\? "gemini-3\.5-flash-lite"/);
 });

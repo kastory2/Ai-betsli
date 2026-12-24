@@ -9,7 +9,7 @@ import {
 
 const browserlessToken = process.env.BROWSERLESS_TOKEN;
 const geminiApiKey = process.env.GEMINI_API_KEY;
-const model = process.env.GEMINI_MODEL ?? "gemini-2.5-flash";
+const model = process.env.GEMINI_MODEL ?? "gemini-3.5-flash-lite";
 const outputDir = process.env.OUTPUT_DIR ?? "artifacts";
 const maxMatches = Number(process.env.MAX_MATCHES ?? "3");
 
