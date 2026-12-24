@@ -43,6 +43,43 @@ const result = {
 let browser;
 let page;
 
+async function requestGemini(prompt) {
+  for (let attempt = 0; attempt < 3; attempt += 1) {
+    const response = await fetch(
+      `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`,
+      {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "x-goog-api-key": geminiApiKey,
+        },
+        body: JSON.stringify({
+          contents: [{ parts: [{ text: prompt }] }],
+          generationConfig: {
+            responseMimeType: "application/json",
+            temperature: 0.1,
+            maxOutputTokens: 4096,
+          },
+        }),
+        signal: AbortSignal.timeout(30_000),
+      },
+    );
+
+    if (response.ok) {
+      return response.json();
+    }
+
+    const responseText = await response.text();
+    if (![429, 500, 502, 503, 504].includes(response.status) || attempt === 2) {
+      throw new Error(
+        `Gemini API request failed (${response.status}): ${responseText.slice(0, 500)}`,
+      );
+    }
+    await new Promise((resolve) => setTimeout(resolve, 1_500 * 2 ** attempt));
+  }
+  throw new Error("Gemini request retries were exhausted");
+}
+
 try {
   browser = await chromium.connect(
     `wss://production-sfo.browserless.io/chromium/playwright?token=${encodeURIComponent(browserlessToken)}`,
@@ -97,34 +134,7 @@ try {
     visibleText.slice(0, 24_000),
   ].join("\n");
 
-  const response = await fetch(
-    `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`,
-    {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-        "x-goog-api-key": geminiApiKey,
-      },
-      body: JSON.stringify({
-        contents: [{ parts: [{ text: prompt }] }],
-        generationConfig: {
-          responseMimeType: "application/json",
-          temperature: 0.1,
-          maxOutputTokens: 4096,
-        },
-      }),
-      signal: AbortSignal.timeout(30_000),
-    },
-  );
-
-  if (!response.ok) {
-    const responseText = await response.text();
-    throw new Error(
-      `Gemini API request failed (${response.status}): ${responseText.slice(0, 500)}`,
-    );
-  }
-
-  const payload = await response.json();
+  const payload = await requestGemini(prompt);
   const generatedText = payload.candidates?.[0]?.content?.parts
     ?.map((part) => part.text ?? "")
     .join("")

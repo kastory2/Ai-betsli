@@ -56,4 +56,6 @@ test("uses a current Gemini model as the default", async () => {
     "utf8",
   );
   assert.match(script, /GEMINI_MODEL \?\? "gemini-3\.5-flash-lite"/);
+  assert.match(script, /attempt < 3/);
+  assert.match(script, /503/);
 });
