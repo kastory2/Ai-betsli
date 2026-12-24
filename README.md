@@ -1,46 +1,35 @@
 # AI Betsli
 
-Mchezo wa kutazama na kutengeneza betslip ya BetPawa kwa hali ya guest-only. Mchakato huo hauingii kwenye akaunti, haufanyi stake, hauingizi dau, na haijaribu kupita CAPTCHA.
+Hii ni dashibodi na workflow ya kusoma maandishi ya mechi yanayoonekana hadharani kwenye BetPawa, kisha kutumia Gemini kuyaweka katika muhtasari wa Kiswahili. Inasoma ukurasa tu: haiingii akaunti, haibofyi odds, haitengenezi betslip, na haiweki dau.
 
-## Mahitaji
+## Kuendesha uchambuzi
 
-- Node.js 20 au toleo jipya zaidi kwa ajili ya tests.
-- Python 3 au seva yoyote rahisi ya faili tuli kwa kuonyesha ukurasa.
+1. Weka `BROWSERLESS_TOKEN` na `GEMINI_API_KEY` kwenye **Settings → Secrets and variables → Actions** za repo.
+2. Nenda **Actions → Analyze public BetPawa fixtures with Gemini**.
+3. Bonyeza **Run workflow**.
+4. Baada ya workflow kukamilika, pakua artifact. Ina `analysis.json` na picha `betpawa-page.png`.
 
-## Kutengeneza betslip halisi
+Gemini inaombwa kutoa mechi zinazoonekana, ligi, muda, odds zinazoonyeshwa wazi, na maelezo mafupi ya taarifa. Haipaswi kutabiri mshindi au kupendekeza dau. Maudhui ya ukurasa huchukuliwa kama data isiyoaminika.
 
-1. Nenda kwenye **Actions → Generate BetPawa betslip**.
-2. Bonyeza **Run workflow**.
-3. Weka ingizo la JSON, kwa mfano:
+Ikiwa BetPawa itaonyesha CAPTCHA, uthibitisho wa binadamu, au ukurasa wa kukataa ufikiaji, workflow itasimama badala ya kujaribu kuizunguka. Tovuti ikibadilika au isiweze kusomwa, artifact itaonyesha kosa na screenshot inapowezekana. Matokeo hayajathibitishwa hadi workflow iendeshwe kwa mafanikio.
 
-```json
-[{"home":"Simba SC","away":"Yanga SC","market":"1"}]
-```
+## Dashibodi ya wavuti
 
-4. Download artifact ya run. Ina `result.json` na screenshot ya betslip au `betslip-error.png`.
-
-Secret inayohitajika ni `BROWSERLESS_TOKEN` katika:
-
-`Settings → Secrets and variables → Actions`
-
-Script haina login, namba ya siri, stake, au kuweka dau moja kwa moja. Ikiwa tovuti ina CAPTCHA, verification, au access-denied, script itasimama na kuonyesha screenshot ya hitilafu.
-
-## Kuendesha dashibodi ya wavuti
-
-Kutoka kwenye folda ya mradi, anzisha seva ya ndani:
+Kutoka kwenye folda ya mradi, anzisha seva:
 
 ```sh
 python3 -m http.server 8000
 ```
 
-Kisha fungua `http://localhost:8000` kwenye kivinjari.
+Kisha fungua `http://localhost:8000`.
 
 ## Tests
 
 ```sh
+npm ci
 npm test
 ```
 
 ## Usalama
 
-Usihifadhi passwords au API tokens kwenye msimbo au Git. Token ya Browserless iwekwe kama repository secret.
+Usiweke API keys kwenye msimbo, frontend, au Git. Tumia GitHub Actions Secrets pekee; badilisha token iliyowahi kuwekwa wazi. Uchambuzi wa Gemini ni muhtasari wa taarifa zinazoonekana—si utabiri na hauhakikishi matokeo.

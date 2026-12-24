@@ -1,18 +1,13 @@
-name: Generate BetPawa betslip
+name: Analyze public BetPawa fixtures with Gemini
 
 on:
   workflow_dispatch:
-    inputs:
-      matches:
-        description: 'JSON selections, for example [{"home":"Simba SC","away":"Yanga SC","market":"1"}]'
-        required: true
-        type: string
 
 permissions:
   contents: read
 
 jobs:
-  generate:
+  analyze:
     runs-on: ubuntu-latest
     timeout-minutes: 8
 
@@ -29,18 +24,17 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
-      - name: Generate betslip in guest mode
+      - name: Read public page and analyze with Gemini
         env:
           BROWSERLESS_TOKEN: ${{ secrets.BROWSERLESS_TOKEN }}
-          MATCHES_JSON: ${{ inputs.matches }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           OUTPUT_DIR: artifacts
-        run: npm run generate-betslip
+        run: npm run analyze-matches
 
-      - name: Upload screenshot and result
+      - name: Upload analysis and screenshot
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: betslip-${{ github.run_id }}
-          path: |
-            artifacts/
+          name: betpawa-analysis-${{ github.run_id }}
+          path: artifacts/
           if-no-files-found: warn
