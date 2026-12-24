@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="sw">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#101a2b">
+    <meta
+      name="description"
+      content="Dashibodi ya mfano ya taarifa za mechi na odds kwa madhumuni ya taarifa pekee."
+    >
+    <link rel="icon" href="data:,">
+    <title>AI Betsli — Taarifa za Mechi</title>
+    <link rel="stylesheet" href="./styles.css">
+    <script type="module" src="./app.js"></script>
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="./" aria-label="AI Betsli mwanzo">
+        <span class="brand-mark" aria-hidden="true">B</span>
+        <span>AI <strong>Betsli</strong></span>
+      </a>
+      <span class="demo-badge"><span aria-hidden="true"></span> DATA YA MFANO</span>
+    </header>
+
+    <main>
+      <section class="hero" aria-labelledby="page-title">
+        <div class="hero-copy">
+          <p class="eyebrow">DASHIBODI YA TAARIFA</p>
+          <h1 id="page-title">Mechi na odds,<br><span>kwa muhtasari.</span></h1>
+          <p class="hero-description">
+            Chunguza ratiba na odds za mfano katika sehemu moja.
+            Taarifa hizi si ushauri wala utabiri wa matokeo.
+          </p>
+        </div>
+        <div class="hero-art" aria-hidden="true">
+          <span class="art-orbit orbit-one"></span>
+          <span class="art-orbit orbit-two"></span>
+          <span class="art-ball">⚽</span>
+          <span class="art-spark spark-one">✦</span>
+          <span class="art-spark spark-two">✦</span>
+        </div>
+      </section>
+
+      <section class="filters-panel" aria-label="Chuja mechi">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">TAFUTA UNACHOHITAJI</p>
+            <h2>Mechi za mfano</h2>
+          </div>
+          <span id="match-count" class="match-count" aria-live="polite"></span>
+        </div>
+        <form id="filters" class="filters">
+          <label class="search-field">
+            <span class="field-label">Timu</span>
+            <span class="input-wrap">
+              <span class="search-icon" aria-hidden="true">⌕</span>
+              <input id="team-search" name="team" type="search" placeholder="Tafuta timu..." autocomplete="off">
+            </span>
+          </label>
+          <label>
+            <span class="field-label">Tarehe</span>
+            <input id="date-filter" name="date" type="date">
+          </label>
+          <label>
+            <span class="field-label">Mashindano</span>
+            <select id="competition-filter" name="competition">
+              <option value="">Mashindano yote</option>
+            </select>
+          </label>
+          <button id="clear-filters" class="clear-button" type="button">Futa vichujio</button>
+        </form>
+      </section>
+
+      <section class="matches-section" aria-labelledby="matches-title">
+        <div class="list-heading">
+          <h2 id="matches-title">Ratiba</h2>
+          <span class="odds-caption">Odds za mfano · 1 / X / 2</span>
+        </div>
+        <div id="match-list" class="match-list" aria-live="polite">
+          <p class="state-message">Inapakia ratiba...</p>
+        </div>
+      </section>
+
+      <aside class="notice" aria-label="Taarifa muhimu">
+        <span class="notice-icon" aria-hidden="true">i</span>
+        <p>
+          <strong>Taarifa ya uwajibikaji</strong>
+          Odds hubadilika na hakuna uchambuzi unaohakikisha ushindi. Tumia taarifa hizi kwa madhumuni ya taarifa pekee.
+        </p>
+      </aside>
+    </main>
+
+    <footer>
+      <span>AI Betsli</span>
+      <span>Data ya majaribio — si odds za moja kwa moja.</span>
+    </footer>
+  </body>
+</html>
