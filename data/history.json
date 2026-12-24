@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-24T08:20:15.774Z",
+  "updatedAt": "2026-12-24T08:26:25.258Z",
   "records": [
     {
       "id": "2026-12-24:ceramica cleopatra:al ahly sc egy",
@@ -22,9 +22,42 @@
       "score": null,
       "actualMarket": null,
       "selectionResult": null
+    },
+    {
+      "id": "2026-12-24:borneo samarinda:arema fc",
+      "date": "2026-12-24",
+      "home": "Borneo Samarinda",
+      "away": "Arema FC",
+      "market": "1",
+      "selectedOdds": "1.62",
+      "odds": {
+        "home": "1.62",
+        "draw": "4.23",
+        "away": "4.82"
+      },
+      "competition": "Football / Indonesia / Liga 1",
+      "kickoff": "11:30 am Thu 24/12",
+      "note": "Chaguo la ushindi wa nyumbani (1) lenye odds za 1.62 kulingana na jedwali la BetPawa. Huu ni uteuzi wa AI wa majaribio unaohitaji uhakiki wa kibinadamu.",
+      "statsSummary": "",
+      "statsEvidence": "",
+      "bookingCode": "IWNE8TK",
+      "shareLink": "https://wa.me/?text=This%20is%20my%20latest%20betPawa%20bet.%20Think%20it%20could%20win%3F%20Bet%20on%20it%20with%20me%20https%3A%2F%2Fwww.betpawa.co.tz%3FbookingCode%3DIWNE8TK",
+      "status": "pending",
+      "score": null,
+      "actualMarket": null,
+      "selectionResult": null
     }
   ],
   "runs": [
+    {
+      "id": "51545291031",
+      "date": "2026-12-24",
+      "status": "success",
+      "matchesCount": 2,
+      "error": null,
+      "aiScoreError": "AiScore is showing security verification; result checks were skipped.",
+      "runUrl": "https://github.com/kastory2/Ai-betsli/actions/runs/51545291031"
+    },
     {
       "id": "51544282884",
       "date": "2026-12-24",
