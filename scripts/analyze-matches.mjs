@@ -174,11 +174,11 @@ try {
     await oddsOption.click();
   }
 
-  const shareButton = page.getByText("Share", { exact: false }).last();
-  if (!(await shareButton.count())) {
-    throw new Error("Selections were added, but no Share control was visible");
+  const bookingButton = page.getByText("Booking Code", { exact: false }).last();
+  if (!(await bookingButton.count())) {
+    throw new Error("Selections were added, but no Booking Code control was visible");
   }
-  await shareButton.click();
+  await bookingButton.click();
   await page.waitForTimeout(1_500);
 
   const betslipScreenshotPath = `${outputDir}/betslip.png`;

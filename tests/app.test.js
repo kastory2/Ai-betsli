@@ -19,3 +19,13 @@ test("workflow uses the repository BROWSERLESS_TOKEN secret", async () => {
   assert.match(workflow, /MAX_MATCHES/);
   assert.doesNotMatch(workflow, /BETPAWA_PASSWORD|PLACE_BET/);
 });
+
+test("workflow does not include credentials or an action that places wagers", async () => {
+  const script = await fs.readFile(
+    new URL("../scripts/analyze-matches.mjs", import.meta.url),
+    "utf8",
+  );
+  assert.match(script, /getByText\("Booking Code"/);
+  assert.doesNotMatch(script, /getByText\("Log In to Place Bet"/);
+  assert.doesNotMatch(script, /stake|password|login/i);
+});
