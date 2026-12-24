@@ -1,4 +1,4 @@
-export function parseGeminiMatches(responseText, maxMatches = 3, aiScoreText = "") {
+export function parseGeminiMatches(responseText, maxMatches = 3) {
   const cleaned = String(responseText)
     .trim()
     .replace(/^```(?:json)?\s*/i, "")
@@ -42,15 +42,6 @@ export function parseGeminiMatches(responseText, maxMatches = 3, aiScoreText = "
     if (!Number.isFinite(Number(selectedOdds)) || Number(selectedOdds) < 1.25) {
       throw new Error(`Gemini selected odds below 1.25 for match at index ${index}`);
     }
-    if (
-      typeof match.statsSummary !== "string" ||
-      typeof match.statsEvidence !== "string" ||
-      match.statsEvidence.trim().length < 12 ||
-      !normalizeEvidence(aiScoreText).includes(normalizeEvidence(match.statsEvidence))
-    ) {
-      throw new Error(`Gemini did not provide verifiable AiScore statistics for match at index ${index}`);
-    }
-
     return {
       home: match.home.slice(0, 100),
       away: match.away.slice(0, 100),
@@ -70,8 +61,14 @@ export function parseGeminiMatches(responseText, maxMatches = 3, aiScoreText = "
             }
           : { home: null, draw: null, away: null },
       note: typeof match.note === "string" ? match.note.slice(0, 500) : "",
-      statsSummary: match.statsSummary.slice(0, 500),
-      statsEvidence: match.statsEvidence.slice(0, 500),
+      statsSummary:
+        typeof match.statsSummary === "string"
+          ? match.statsSummary.slice(0, 500)
+          : "",
+      statsEvidence:
+        typeof match.statsEvidence === "string"
+          ? match.statsEvidence.slice(0, 500)
+          : "",
     };
   });
   const distinctMatches = new Set(
@@ -82,13 +79,6 @@ export function parseGeminiMatches(responseText, maxMatches = 3, aiScoreText = "
   );
   if (distinctMatches.size !== matches.length) {
     throw new Error("Gemini returned duplicate fixtures");
-  }
-
-  function normalizeEvidence(value) {
-    return String(value ?? "")
-      .replace(/\s+/g, " ")
-      .trim()
-      .toLocaleLowerCase();
   }
 
   return {

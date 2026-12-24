@@ -152,6 +152,24 @@ test("rejects duplicate picks for the same fixture", () => {
   );
 });
 
+test("allows a BetPawa-only selection without AiScore stats", () => {
+  const analysis = parseGeminiMatches(
+    JSON.stringify({
+      summary: "Chaguo moja la odds.",
+      matches: [{
+        home: "Team A",
+        away: "Team B",
+        market: "2",
+        odds: { home: "2.1", draw: "3.2", away: "1.25" },
+      }],
+    }),
+    2,
+  );
+  assert.equal(analysis.matches.length, 1);
+  assert.equal(analysis.matches[0].market, "2");
+  assert.equal(analysis.matches[0].statsSummary, "");
+});
+
 test("uses a current Gemini model as the default", async () => {
   const script = await fs.readFile(
     new URL("../scripts/analyze-matches.mjs", import.meta.url),

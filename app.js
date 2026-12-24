@@ -93,7 +93,7 @@ async function loadHistory() {
       ? sorted.map(renderCard).join("")
       : '<p class="state-message">Historia itaonekana baada ya workflow ya kila siku kuendesha.</p>';
     runStatus.innerHTML = latestRun
-      ? `<div class="run-status-card ${latestRun.status === "failed" ? "failed" : ""}">Uchambuzi wa mwisho: ${latestRun.status === "failed" ? "umesimama" : "umekamilika"} · ${escapeHtml(latestRun.date)} · Mechi zilizochaguliwa: ${escapeHtml(latestRun.matchesCount)}${latestRun.error ? `<br>${escapeHtml(latestRun.error)}` : ""}${latestRun.runUrl ? ` <a href="${escapeHtml(latestRun.runUrl)}" target="_blank" rel="noreferrer">Fungua run/artifact</a>` : ""}</div>`
+      ? `<div class="run-status-card ${latestRun.status === "failed" || latestRun.aiScoreError ? "failed" : ""}">Uchambuzi wa mwisho: ${latestRun.status === "failed" ? "umesimama" : "umekamilika"} · ${escapeHtml(latestRun.date)} · Mechi zilizochaguliwa: ${escapeHtml(latestRun.matchesCount)}${latestRun.error ? `<br>${escapeHtml(latestRun.error)}` : ""}${latestRun.aiScoreError ? `<br>${escapeHtml(latestRun.aiScoreError)}` : ""}${latestRun.runUrl ? ` <a href="${escapeHtml(latestRun.runUrl)}" target="_blank" rel="noreferrer">Fungua run/artifact</a>` : ""}</div>`
       : "";
 
     updatedAt.textContent = data.updatedAt
