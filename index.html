@@ -11,6 +11,7 @@
     <link rel="icon" href="data:,">
     <title>AI Betsli — Taarifa za Mechi</title>
     <link rel="stylesheet" href="./styles.css">
+    <script type="module" src="./app.js"></script>
   </head>
   <body>
     <header class="topbar">
@@ -55,7 +56,7 @@
             <span>1</span>
             <div>
               <strong>Anzisha Gemini</strong>
-              <p>Chagua idadi ya mechi 1–5 katika GitHub Actions.</p>
+              <p>Workflow huanza kila siku saa 06:00 EAT.</p>
             </div>
           </li>
           <li>
@@ -69,7 +70,7 @@
             <span>3</span>
             <div>
               <strong>Pata betslip linki</strong>
-              <p>Pakua artifact yenye uchambuzi, booking code/link na screenshot.</p>
+              <p>Matokeo na odds huonekana hapa na kwenye Telegram.</p>
             </div>
           </li>
         </ol>
@@ -78,18 +79,43 @@
         </a>
       </section>
 
+      <section class="history-section" aria-labelledby="today-title">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">ARIFA ZA LEO</p>
+            <h2 id="today-title">Mechi 1X2 zilizochaguliwa</h2>
+          </div>
+          <span id="updated-at" class="match-count">Inapakia...</span>
+        </div>
+        <div id="today-list" class="match-list" aria-live="polite">
+          <p class="state-message">Inapakia arifa...</p>
+        </div>
+      </section>
+
+      <section class="history-section" aria-labelledby="history-title">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">MATOKEO</p>
+            <h2 id="history-title">Historia ya mechi</h2>
+          </div>
+        </div>
+        <div id="history-list" class="match-list" aria-live="polite">
+          <p class="state-message">Inapakia historia...</p>
+        </div>
+      </section>
+
       <aside class="notice" aria-label="Taarifa muhimu">
         <span class="notice-icon" aria-hidden="true">i</span>
         <p>
           <strong>Taarifa ya uwajibikaji</strong>
-          Odds hubadilika na hakuna uchambuzi unaohakikisha ushindi. Tumia taarifa hizi kwa madhumuni ya taarifa pekee.
+          <span>Odds hubadilika; AI haihakikishi ushindi. Uteuzi huhifadhiwa kwenye historia ili ulinganishwe na matokeo ya AiScore. Kagua mwenyewe.</span>
         </p>
       </aside>
     </main>
 
     <footer>
       <span>AI Betsli</span>
-      <span>Guest mode — hakuna login wala kuweka dau. Kagua uteuzi wa AI.</span>
+      <span>Guest mode — hakuna login wala kuweka dau. Historia huonekana hadharani kwenye app hii.</span>
     </footer>
   </body>
 </html>

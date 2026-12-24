@@ -1,0 +1,27 @@
+{
+  "updatedAt": "2026-12-24T07:44:52.169Z",
+  "records": [
+    {
+      "id": "2026-12-24:ceramica cleopatra:al ahly sc egy",
+      "date": "2026-12-24",
+      "home": "Ceramica Cleopatra",
+      "away": "AL Ahly SC (EGY)",
+      "market": "1",
+      "selectedOdds": "4.41",
+      "odds": {
+        "home": "4.41",
+        "draw": "3.52",
+        "away": "1.82"
+      },
+      "competition": "Premier League",
+      "kickoff": "9:00 pm Thu 24/12",
+      "note": "Uteuzi wa awali kwa timu ya nyumbani kulingana na jedwali la mechi zilizopo.",
+      "bookingCode": "EAC9ILO",
+      "shareLink": "https://www.betpawa.co.tz/?bookingCode=EAC9ILO",
+      "status": "pending",
+      "score": null,
+      "actualMarket": null,
+      "selectionResult": null
+    }
+  ]
+}

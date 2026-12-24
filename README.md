@@ -5,13 +5,15 @@ Hii ni dashibodi na workflow ya kusoma mechi zinazoonekana hadharani kwenye BetP
 ## Kuendesha uchambuzi
 
 1. Weka `BROWSERLESS_TOKEN` na `GEMINI_API_KEY` kwenye **Settings → Secrets and variables → Actions** za repo.
-2. Nenda **Actions → Analyze public BetPawa fixtures with Gemini**.
-3. Chagua idadi ya mechi (1–5), kisha bonyeza **Run workflow**.
-4. Baada ya workflow kukamilika, pakua artifact. Ina `analysis.json` na screenshot ya betslip au hitilafu.
+2. Kwa Telegram, fungua `@BotFather` kwenye Telegram, tuma `/newbot`, kisha hifadhi token iliyopewa kama `TELEGRAM_BOT_TOKEN`. Fungua bot yako mpya, bonyeza **Start** au tuma `/start`, kisha tumia `https://api.telegram.org/bot<TOKEN>/getUpdates` kupata `message.chat.id`; hifadhi kama `TELEGRAM_CHAT_ID`. Badilisha `<TOKEN>` mwenyewe kwenye kivinjari chako—usiitume hapa. Hifadhi zote mbili kwenye GitHub Actions Secrets.
+3. Workflow huanza kila siku saa **06:00 EAT**. Unaweza pia kwenda **Actions → Analyze public BetPawa fixtures with Gemini → Run workflow** na kuchagua mechi 1 au 2.
+4. App huhifadhi mechi, odds za 1/X/2, uteuzi wa Home (1) au Away (2), booking code na matokeo kwenye `data/history.json`. Pakua artifact kwa screenshot na maelezo ya kina.
 
-Gemini huchagua mechi na odds zinazoonekana wazi, na kutoa maelezo mafupi yasiyo na hakikisho la ushindi. Script hukagua kuwa timu na market zipo kwenye ukurasa kabla ya kubofya. Inaweza kushindwa ikiwa muundo wa BetPawa utabadilika; kagua uteuzi kabla ya kuitumia.
+Gemini huchagua hadi mechi 2 za siku hiyo, Home (1) au Away (2) pekee, kwa odds za uteuzi **1.25 au zaidi**. Uteuzi unahitaji takwimu maalum za mechi hizo zionekane kwenye maandishi ya AiScore; app huonyesha muhtasari na dondoo la chanzo pamoja na odds zote 1/X/2. Ikiwa takwimu haziwezi kuthibitishwa kutoka ukurasa unaoonekana, mfumo hautabuni wala kuchagua mechi hiyo. Script hukagua kuwa timu na thamani ya odd bado zipo kwenye BetPawa kabla ya kubofya.
 
-Mchakato ni guest-only: hauingii kwenye akaunti, haujazi stake, na hauibonyezi kitufe cha kuweka dau. CAPTCHA, uthibitisho wa binadamu, au access denied husimamisha workflow badala ya kujaribu kuizunguka. Matokeo hayajathibitishwa hadi workflow iendeshwe kwa mafanikio.
+Mchakato ni guest-only: hauingii kwenye akaunti, haujazi stake, na hauibonyezi kitufe cha kuweka dau. CAPTCHA, uthibitisho wa binadamu, au access denied husimamisha workflow badala ya kujaribu kuizunguka. Kila siku hutafuta matokeo ya mechi zilizopita kwenye maandishi yanayoonekana ya AiScore; mechi huwekwa final tu ikiwa timu na score vinafanana. Matokeo yasiyopatikana hubaki “inasubiri”. Arifa za app zinapatikana kwenye ukurasa wa historia; Telegram hutuma chaguo mpya, na matokeo ya mechi yakionekana, mara secrets za Telegram zikiwekwa.
+
+Historia kwenye repo hii ni **public** kwa sababu repo ni ya umma. Usihifadhi taarifa binafsi ndani yake.
 
 ## Dashibodi ya wavuti
 
@@ -21,7 +23,8 @@ Kutoka kwenye folda ya mradi, anzisha seva:
 python3 -m http.server 8000
 ```
 
-Kisha fungua `http://localhost:8000`.
+Kisha fungua `http://localhost:8000`. Toleo la GitHub Pages litapatikana hapa baada ya Pages workflow kufanikiwa:
+`https://kastory2.github.io/Ai-betsli/`
 
 ## Tests
 

@@ -29,3 +29,15 @@ test("workflow does not include credentials or an action that places wagers", as
   assert.doesNotMatch(script, /getByText\("Log In to Place Bet"/);
   assert.doesNotMatch(script, /stake|password|login/i);
 });
+
+test("daily workflow records history and schedules alerts at 06:00 EAT", async () => {
+  const workflow = await fs.readFile(
+    new URL("../.github/workflows/analyze-betpawa.yml", import.meta.url),
+    "utf8",
+  );
+  assert.match(workflow, /cron: "0 3 \* \* \*"/);
+  assert.match(workflow, /TELEGRAM_BOT_TOKEN/);
+  assert.match(workflow, /TELEGRAM_CHAT_ID/);
+  assert.match(workflow, /git add data\/history\.json/);
+  assert.match(workflow, /default: "2"/);
+});
