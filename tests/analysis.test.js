@@ -1,6 +1,11 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { isChallengePage, parseGeminiMatches } from "../scripts/analysis.mjs";
+import {
+  extractBookingCode,
+  isChallengePage,
+  isShareUrl,
+  parseGeminiMatches,
+} from "../scripts/analysis.mjs";
 
 test("parses Gemini match summaries and includes a non-prediction disclaimer", () => {
   const analysis = parseGeminiMatches(
@@ -10,6 +15,7 @@ test("parses Gemini match summaries and includes a non-prediction disclaimer", (
         {
           home: "Simba SC",
           away: "Yanga SC",
+          market: "1",
           odds: { home: "2.0", draw: "3.0", away: "3.5" },
           note: "Derby ya ligi.",
         },
@@ -19,6 +25,7 @@ test("parses Gemini match summaries and includes a non-prediction disclaimer", (
 
   assert.equal(analysis.matches.length, 1);
   assert.equal(analysis.matches[0].home, "Simba SC");
+  assert.equal(analysis.matches[0].market, "1");
   assert.match(analysis.disclaimer, /si utabiri/);
 });
 
@@ -33,4 +40,11 @@ test("rejects malformed or incomplete Gemini JSON", () => {
 test("stops when the page presents bot verification", () => {
   assert.equal(isChallengePage("Please verify you are human"), true);
   assert.equal(isChallengePage("Arsenal vs Chelsea"), false);
+});
+
+test("extracts only labelled booking codes and share-style links", () => {
+  assert.equal(extractBookingCode("Booking code: AB123456"), "AB123456");
+  assert.equal(extractBookingCode("ARSENAL BETSLIP"), null);
+  assert.equal(isShareUrl("https://betpawa.co.tz/share/AB123456"), true);
+  assert.equal(isShareUrl("https://betpawa.co.tz/"), false);
 });

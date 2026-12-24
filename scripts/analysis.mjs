@@ -1,4 +1,4 @@
-export function parseGeminiMatches(responseText) {
+export function parseGeminiMatches(responseText, maxMatches = 3) {
   const cleaned = String(responseText)
     .trim()
     .replace(/^```(?:json)?\s*/i, "")
@@ -20,7 +20,7 @@ export function parseGeminiMatches(responseText) {
     throw new Error("Gemini response is missing summary or matches");
   }
 
-  const matches = parsed.matches.slice(0, 30).map((match, index) => {
+  const matches = parsed.matches.slice(0, maxMatches).map((match, index) => {
     if (
       !match ||
       typeof match !== "object" ||
@@ -29,10 +29,23 @@ export function parseGeminiMatches(responseText) {
     ) {
       throw new Error(`Gemini response has an invalid match at index ${index}`);
     }
+    if (!["1", "X", "2"].includes(match.market)) {
+      throw new Error(`Gemini response has an invalid market at index ${index}`);
+    }
+    const selectedOdds =
+      match.market === "1"
+        ? match.odds?.home
+        : match.market === "X"
+          ? match.odds?.draw
+          : match.odds?.away;
+    if (typeof selectedOdds !== "string" || !selectedOdds.trim()) {
+      throw new Error(`Gemini response has no displayed odds for match at index ${index}`);
+    }
 
     return {
       home: match.home.slice(0, 100),
       away: match.away.slice(0, 100),
+      market: match.market,
       competition:
         typeof match.competition === "string"
           ? match.competition.slice(0, 100)
@@ -55,7 +68,7 @@ export function parseGeminiMatches(responseText) {
     summary: parsed.summary.slice(0, 1000),
     matches,
     disclaimer:
-      "Uchambuzi huu ni muhtasari wa taarifa zilizoonekana, si utabiri wala pendekezo la dau.",
+      "AI imechagua matokeo kutoka kwenye taarifa zinazoonekana. Huu si utabiri wala hakikisho la ushindi; kagua uteuzi kabla ya kuitumia.",
   };
 }
 
@@ -67,4 +80,25 @@ export function isChallengePage(text) {
     normalized.includes("access denied") ||
     normalized.includes("unusual traffic")
   );
+}
+
+export function extractBookingCode(text) {
+  const labeledCode = String(text).match(
+    /(?:booking\s*code|bet\s*code|booking)\s*[:#-]?\s*([A-Z0-9]{6,14})\b/i,
+  );
+  return labeledCode?.[1] ?? null;
+}
+
+export function isShareUrl(value) {
+  try {
+    const url = new URL(value);
+    return (
+      url.protocol === "https:" &&
+      /(?:share|booking|ticket|bet-slip|betslip)/i.test(
+        `${url.pathname}${url.search}`,
+      )
+    );
+  } catch {
+    return false;
+  }
 }
