@@ -193,11 +193,11 @@ try {
       ),
     ];
     return {
-      url: urls.find(isShareUrl) ?? null,
+      urls,
       text: document.body.innerText,
     };
   });
-  result.shareLink = shareData.url;
+  result.shareLink = shareData.urls.find(isShareUrl) ?? null;
   result.bookingCode = extractBookingCode(shareData.text);
   result.success = Boolean(result.shareLink || result.bookingCode);
   if (!result.success) {
