@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-24T08:15:08.066Z",
+  "updatedAt": "2026-12-24T08:20:15.774Z",
   "records": [
     {
       "id": "2026-12-24:ceramica cleopatra:al ahly sc egy",
@@ -22,6 +22,16 @@
       "score": null,
       "actualMarket": null,
       "selectionResult": null
+    }
+  ],
+  "runs": [
+    {
+      "id": "51544282884",
+      "date": "2026-12-24",
+      "status": "failed",
+      "matchesCount": 0,
+      "error": "AiScore displayed a security verification page; stats analysis stopped without bypassing it.",
+      "runUrl": "https://github.com/kastory2/Ai-betsli/actions/runs/51544282884"
     }
   ]
 }
