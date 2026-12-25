@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-24T08:26:25.258Z",
+  "updatedAt": "2026-12-25T09:59:37.953Z",
   "records": [
     {
       "id": "2026-12-24:ceramica cleopatra:al ahly sc egy",
@@ -46,9 +46,42 @@
       "score": null,
       "actualMarket": null,
       "selectionResult": null
+    },
+    {
+      "id": "2026-12-25:usm alger:mc alger",
+      "date": "2026-12-25",
+      "home": "USM Alger",
+      "away": "MC Alger",
+      "market": "1",
+      "selectedOdds": "2.61",
+      "odds": {
+        "home": "2.61",
+        "draw": "2.91",
+        "away": "3.00"
+      },
+      "competition": "Football / Algeria / Ligue 1",
+      "kickoff": "8:00 pm Fri 25/12",
+      "note": "Hii ni chaguo la ushindi wa nyumbani (1) kwa sababu odds zake ni zaidi ya 1.25 na mechi inachezwa leo tarehe 25/12. Huu ni mtazamo wa AI tu unaohitaji kupitiwa na binadamu.",
+      "statsSummary": "",
+      "statsEvidence": "",
+      "bookingCode": "9Z1IFVP",
+      "shareLink": "https://wa.me/?text=This%20is%20my%20latest%20betPawa%20bet.%20Think%20it%20could%20win%3F%20Bet%20on%20it%20with%20me%20https%3A%2F%2Fwww.betpawa.co.tz%3FbookingCode%3D9Z1IFVP",
+      "status": "pending",
+      "score": null,
+      "actualMarket": null,
+      "selectionResult": null
     }
   ],
   "runs": [
+    {
+      "id": "51766866568",
+      "date": "2026-12-25",
+      "status": "success",
+      "matchesCount": 1,
+      "error": null,
+      "aiScoreError": "AiScore is showing security verification; result checks were skipped.",
+      "runUrl": "https://github.com/kastory2/Ai-betsli/actions/runs/51766866568"
+    },
     {
       "id": "51545291031",
       "date": "2026-12-24",
