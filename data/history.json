@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-25T09:59:37.953Z",
+  "updatedAt": "2026-12-26T09:33:07.996Z",
   "records": [
     {
       "id": "2026-12-24:ceramica cleopatra:al ahly sc egy",
@@ -73,6 +73,15 @@
     }
   ],
   "runs": [
+    {
+      "id": "51928695096",
+      "date": "2026-12-26",
+      "status": "failed",
+      "matchesCount": 0,
+      "error": "Gemini API request failed (503): {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n",
+      "aiScoreError": null,
+      "runUrl": "https://github.com/kastory2/Ai-betsli/actions/runs/51928695096"
+    },
     {
       "id": "51766866568",
       "date": "2026-12-25",
