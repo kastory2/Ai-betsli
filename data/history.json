@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-26T09:33:07.996Z",
+  "updatedAt": "2026-12-27T09:56:08.880Z",
   "records": [
     {
       "id": "2026-12-24:ceramica cleopatra:al ahly sc egy",
@@ -70,9 +70,66 @@
       "score": null,
       "actualMarket": null,
       "selectionResult": null
+    },
+    {
+      "id": "2026-12-27:heart of midlothian fc:hibernian fc",
+      "date": "2026-12-27",
+      "home": "Heart of Midlothian FC",
+      "away": "Hibernian FC",
+      "market": "1",
+      "selectedOdds": "1.59",
+      "odds": {
+        "home": "1.59",
+        "draw": "4.42",
+        "away": "5.16"
+      },
+      "competition": "Football / Scotland / Premiership",
+      "kickoff": "3:00 pm Sun 27/12",
+      "note": "Uchaguzi wa ushindi wa nyumbani (1) ukiwa na odds za 1.59, zinazozidi kiwango cha chini cha 1.25.",
+      "statsSummary": "",
+      "statsEvidence": "",
+      "bookingCode": "0WYG91Q",
+      "shareLink": "https://wa.me/?text=This%20is%20my%20latest%20betPawa%20bet.%20Think%20it%20could%20win%3F%20Bet%20on%20it%20with%20me%20https%3A%2F%2Fwww.betpawa.co.tz%3FbookingCode%3D0WYG91Q",
+      "status": "pending",
+      "score": null,
+      "actualMarket": null,
+      "selectionResult": null
+    },
+    {
+      "id": "2026-12-27:coventry city:chelsea fc",
+      "date": "2026-12-27",
+      "home": "Coventry City",
+      "away": "Chelsea FC",
+      "market": "2",
+      "selectedOdds": "1.69",
+      "odds": {
+        "home": "5.17",
+        "draw": "4.26",
+        "away": "1.69"
+      },
+      "competition": "Football / England / Premier League",
+      "kickoff": "5:00 pm Sun 27/12",
+      "note": "Uchaguzi wa ushindi wa ugenini (2) kwa Chelsea FC ukiwa na odds za 1.69.",
+      "statsSummary": "",
+      "statsEvidence": "",
+      "bookingCode": "0WYG91Q",
+      "shareLink": "https://wa.me/?text=This%20is%20my%20latest%20betPawa%20bet.%20Think%20it%20could%20win%3F%20Bet%20on%20it%20with%20me%20https%3A%2F%2Fwww.betpawa.co.tz%3FbookingCode%3D0WYG91Q",
+      "status": "pending",
+      "score": null,
+      "actualMarket": null,
+      "selectionResult": null
     }
   ],
   "runs": [
+    {
+      "id": "52091196861",
+      "date": "2026-12-27",
+      "status": "success",
+      "matchesCount": 2,
+      "error": null,
+      "aiScoreError": "AiScore is showing security verification; result checks were skipped.",
+      "runUrl": "https://github.com/kastory2/Ai-betsli/actions/runs/52091196861"
+    },
     {
       "id": "51928695096",
       "date": "2026-12-26",
