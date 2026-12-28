@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-27T09:56:08.880Z",
+  "updatedAt": "2026-12-28T10:58:56.485Z",
   "records": [
     {
       "id": "2026-12-24:ceramica cleopatra:al ahly sc egy",
@@ -118,9 +118,66 @@
       "score": null,
       "actualMarket": null,
       "selectionResult": null
+    },
+    {
+      "id": "2026-12-28:maritimo madeira:sc braga",
+      "date": "2026-12-28",
+      "home": "Maritimo Madeira",
+      "away": "SC Braga",
+      "market": "2",
+      "selectedOdds": "1.66",
+      "odds": {
+        "home": "5.52",
+        "draw": "4.23",
+        "away": "1.66"
+      },
+      "competition": "Football / Portugal / Liga Portugal",
+      "kickoff": "9:00 pm Mon 28/12",
+      "note": "Uteuzi wa soko la 2 (ushindi wa ugenini) kwa SC Braga wenye odds za 1.66 ambazo ni kubwa kuliko 1.25. Hii ni tathmini ya AI ya muda ambayo inahitaji kupitiwa na binadamu.",
+      "statsSummary": "",
+      "statsEvidence": "",
+      "bookingCode": "GSUQRVZ",
+      "shareLink": "https://wa.me/?text=This%20is%20my%20latest%20betPawa%20bet.%20Think%20it%20could%20win%3F%20Bet%20on%20it%20with%20me%20https%3A%2F%2Fwww.betpawa.co.tz%3FbookingCode%3DGSUQRVZ",
+      "status": "pending",
+      "score": null,
+      "actualMarket": null,
+      "selectionResult": null
+    },
+    {
+      "id": "2026-12-28:al ahly sc egy:al ittihad alexandria club",
+      "date": "2026-12-28",
+      "home": "AL Ahly SC (EGY)",
+      "away": "Al Ittihad Alexandria Club",
+      "market": "1",
+      "selectedOdds": "1.40",
+      "odds": {
+        "home": "1.40",
+        "draw": "4.61",
+        "away": "7.65"
+      },
+      "competition": "Football / Egypt / Premier League",
+      "kickoff": "9:00 pm Mon 28/12",
+      "note": "Uteuzi wa soko la 1 (ushindi wa nyumbani) kwa AL Ahly SC wenye odds za 1.40 ambazo ni zaidi ya 1.25. Huu ni uchunguzi wa AI wa awali unaohitaji uhakiki wa mwanadamu.",
+      "statsSummary": "",
+      "statsEvidence": "",
+      "bookingCode": "GSUQRVZ",
+      "shareLink": "https://wa.me/?text=This%20is%20my%20latest%20betPawa%20bet.%20Think%20it%20could%20win%3F%20Bet%20on%20it%20with%20me%20https%3A%2F%2Fwww.betpawa.co.tz%3FbookingCode%3DGSUQRVZ",
+      "status": "pending",
+      "score": null,
+      "actualMarket": null,
+      "selectionResult": null
     }
   ],
   "runs": [
+    {
+      "id": "52280630341",
+      "date": "2026-12-28",
+      "status": "success",
+      "matchesCount": 2,
+      "error": null,
+      "aiScoreError": "AiScore is showing security verification; result checks were skipped.",
+      "runUrl": "https://github.com/kastory2/Ai-betsli/actions/runs/52280630341"
+    },
     {
       "id": "52091196861",
       "date": "2026-12-27",
