@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-28T10:58:56.485Z",
+  "updatedAt": "2026-12-29T10:37:00.757Z",
   "records": [
     {
       "id": "2026-12-24:ceramica cleopatra:al ahly sc egy",
@@ -166,9 +166,66 @@
       "score": null,
       "actualMarket": null,
       "selectionResult": null
+    },
+    {
+      "id": "2026-12-29:tottenham hotspur:brighton hove albion",
+      "date": "2026-12-29",
+      "home": "Tottenham Hotspur",
+      "away": "Brighton & Hove Albion",
+      "market": "2",
+      "selectedOdds": "2.33",
+      "odds": {
+        "home": "3.24",
+        "draw": "3.55",
+        "away": "2.33"
+      },
+      "competition": "England / Premier League",
+      "kickoff": "10:30 pm Tue 29/12",
+      "note": "Uteuzi wa soko la ushindi wa ugenini (2) kwa odds ya 2.33 kulingana na data iliyoonyeshwa. Hii ni tathmini ya muda tu inayohitaji uhakiki wa binadamu.",
+      "statsSummary": "",
+      "statsEvidence": "",
+      "bookingCode": "H56AJQX",
+      "shareLink": "https://wa.me/?text=This%20is%20my%20latest%20betPawa%20bet.%20Think%20it%20could%20win%3F%20Bet%20on%20it%20with%20me%20https%3A%2F%2Fwww.betpawa.co.tz%3FbookingCode%3DH56AJQX",
+      "status": "pending",
+      "score": null,
+      "actualMarket": null,
+      "selectionResult": null
+    },
+    {
+      "id": "2026-12-29:hull city:leeds united",
+      "date": "2026-12-29",
+      "home": "Hull City",
+      "away": "Leeds United",
+      "market": "2",
+      "selectedOdds": "1.85",
+      "odds": {
+        "home": "4.76",
+        "draw": "3.71",
+        "away": "1.85"
+      },
+      "competition": "England / Premier League",
+      "kickoff": "10:30 pm Tue 29/12",
+      "note": "Uteuzi wa soko la ushindi wa ugenini (2) kwa odds ya 1.85 kulingana na data iliyoonyeshwa. Hii ni tathmini ya muda tu inayohitaji uhakiki wa binadamu.",
+      "statsSummary": "",
+      "statsEvidence": "",
+      "bookingCode": "H56AJQX",
+      "shareLink": "https://wa.me/?text=This%20is%20my%20latest%20betPawa%20bet.%20Think%20it%20could%20win%3F%20Bet%20on%20it%20with%20me%20https%3A%2F%2Fwww.betpawa.co.tz%3FbookingCode%3DH56AJQX",
+      "status": "pending",
+      "score": null,
+      "actualMarket": null,
+      "selectionResult": null
     }
   ],
   "runs": [
+    {
+      "id": "52502427029",
+      "date": "2026-12-29",
+      "status": "success",
+      "matchesCount": 2,
+      "error": null,
+      "aiScoreError": "AiScore is showing security verification; result checks were skipped.",
+      "runUrl": "https://github.com/kastory2/Ai-betsli/actions/runs/52502427029"
+    },
     {
       "id": "52280630341",
       "date": "2026-12-28",
