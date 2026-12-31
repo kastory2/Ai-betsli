@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-30T10:26:33.840Z",
+  "updatedAt": "2026-12-31T10:23:55.711Z",
   "records": [
     {
       "id": "2026-12-24:ceramica cleopatra:al ahly sc egy",
@@ -262,9 +262,66 @@
       "score": null,
       "actualMarket": null,
       "selectionResult": null
+    },
+    {
+      "id": "2026-12-31:al ittifaq fc:al fayha fc",
+      "date": "2026-12-31",
+      "home": "Al-Ittifaq FC",
+      "away": "Al-Fayha FC",
+      "market": "1",
+      "selectedOdds": "1.90",
+      "odds": {
+        "home": "1.90",
+        "draw": "3.81",
+        "away": "3.81"
+      },
+      "competition": "Football / Saudi Arabia / Saudi Prof. League",
+      "kickoff": "4:10 pm Thu 31/12",
+      "note": "Uteuzi wa ushindi wa nyumbani (1) kulingana na odds zinazoonekana za 1.90 ambazo ni kuanzia 1.25 kuendelea.",
+      "statsSummary": "",
+      "statsEvidence": "",
+      "bookingCode": "P6TIAZ3",
+      "shareLink": "https://wa.me/?text=This%20is%20my%20latest%20betPawa%20bet.%20Think%20it%20could%20win%3F%20Bet%20on%20it%20with%20me%20https%3A%2F%2Fwww.betpawa.co.tz%3FbookingCode%3DP6TIAZ3",
+      "status": "pending",
+      "score": null,
+      "actualMarket": null,
+      "selectionResult": null
+    },
+    {
+      "id": "2026-12-31:al kholood:al hazm",
+      "date": "2026-12-31",
+      "home": "Al-Kholood",
+      "away": "Al-Hazm",
+      "market": "1",
+      "selectedOdds": "2.13",
+      "odds": {
+        "home": "2.13",
+        "draw": "3.70",
+        "away": "3.21"
+      },
+      "competition": "Football / Saudi Arabia / Saudi Prof. League",
+      "kickoff": "6:10 pm Thu 31/12",
+      "note": "Uteuzi wa ushindi wa nyumbani (1) kulingana na odds zinazoonekana za 2.13 ambazo ni zaidi ya 1.25.",
+      "statsSummary": "",
+      "statsEvidence": "",
+      "bookingCode": "P6TIAZ3",
+      "shareLink": "https://wa.me/?text=This%20is%20my%20latest%20betPawa%20bet.%20Think%20it%20could%20win%3F%20Bet%20on%20it%20with%20me%20https%3A%2F%2Fwww.betpawa.co.tz%3FbookingCode%3DP6TIAZ3",
+      "status": "pending",
+      "score": null,
+      "actualMarket": null,
+      "selectionResult": null
     }
   ],
   "runs": [
+    {
+      "id": "52947438297",
+      "date": "2026-12-31",
+      "status": "success",
+      "matchesCount": 2,
+      "error": null,
+      "aiScoreError": "AiScore is showing security verification; result checks were skipped.",
+      "runUrl": "https://github.com/kastory2/Ai-betsli/actions/runs/52947438297"
+    },
     {
       "id": "52730474532",
       "date": "2026-12-30",
