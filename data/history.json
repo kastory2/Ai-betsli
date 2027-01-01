@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-31T10:23:55.711Z",
+  "updatedAt": "2027-01-01T10:48:45.844Z",
   "records": [
     {
       "id": "2026-12-24:ceramica cleopatra:al ahly sc egy",
@@ -310,9 +310,66 @@
       "score": null,
       "actualMarket": null,
       "selectionResult": null
+    },
+    {
+      "id": "2027-01-01:leeds united:everton fc",
+      "date": "2027-01-01",
+      "home": "Leeds United",
+      "away": "Everton FC",
+      "market": "1",
+      "selectedOdds": "1.90",
+      "odds": {
+        "home": "1.90",
+        "draw": "3.58",
+        "away": "4.65"
+      },
+      "competition": "England / Premier League",
+      "kickoff": "11:00 pm Fri 01/01",
+      "note": "Uteuzi wa ushindi wa nyumbani (1) kulingana na odds za 1.90 zilizoonwa kwenye ukurasa.",
+      "statsSummary": "",
+      "statsEvidence": "",
+      "bookingCode": "BMYY88J",
+      "shareLink": "https://wa.me/?text=This%20is%20my%20latest%20betPawa%20bet.%20Think%20it%20could%20win%3F%20Bet%20on%20it%20with%20me%20https%3A%2F%2Fwww.betpawa.co.tz%3FbookingCode%3DBMYY88J",
+      "status": "pending",
+      "score": null,
+      "actualMarket": null,
+      "selectionResult": null
+    },
+    {
+      "id": "2027-01-01:middlesbrough fc:preston north end",
+      "date": "2027-01-01",
+      "home": "Middlesbrough FC",
+      "away": "Preston North End",
+      "market": "1",
+      "selectedOdds": "1.37",
+      "odds": {
+        "home": "1.37",
+        "draw": "5.84",
+        "away": "8.36"
+      },
+      "competition": "England / Championship",
+      "kickoff": "6:00 pm Fri 01/01",
+      "note": "Uteuzi wa ushindi wa nyumbani (1) kulingana na odds za 1.37 zilizoonwa kwenye ukurasa.",
+      "statsSummary": "",
+      "statsEvidence": "",
+      "bookingCode": "BMYY88J",
+      "shareLink": "https://wa.me/?text=This%20is%20my%20latest%20betPawa%20bet.%20Think%20it%20could%20win%3F%20Bet%20on%20it%20with%20me%20https%3A%2F%2Fwww.betpawa.co.tz%3FbookingCode%3DBMYY88J",
+      "status": "pending",
+      "score": null,
+      "actualMarket": null,
+      "selectionResult": null
     }
   ],
   "runs": [
+    {
+      "id": "53127740531",
+      "date": "2027-01-01",
+      "status": "success",
+      "matchesCount": 2,
+      "error": null,
+      "aiScoreError": "AiScore is showing security verification; result checks were skipped.",
+      "runUrl": "https://github.com/kastory2/Ai-betsli/actions/runs/53127740531"
+    },
     {
       "id": "52947438297",
       "date": "2026-12-31",
