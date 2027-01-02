@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2027-01-01T10:48:45.844Z",
+  "updatedAt": "2027-01-02T09:59:56.564Z",
   "records": [
     {
       "id": "2026-12-24:ceramica cleopatra:al ahly sc egy",
@@ -358,9 +358,66 @@
       "score": null,
       "actualMarket": null,
       "selectionResult": null
+    },
+    {
+      "id": "2027-01-02:brighton hove albion:manchester united",
+      "date": "2027-01-02",
+      "home": "Brighton & Hove Albion",
+      "away": "Manchester United",
+      "market": "2",
+      "selectedOdds": "4.04",
+      "odds": {
+        "home": "1.87",
+        "draw": "4.21",
+        "away": "4.04"
+      },
+      "competition": "Football / England / Premier League",
+      "kickoff": "3:30 pm Sat 02/01",
+      "note": "Uteuzi wa ushindi wa ugenini (market 2) kwa sababu odds zake ni 4.04, ambazo ni zaidi ya 1.25. Huu ni mtazamo wa AI tu na unahitaji uhakiki wa kibinadamu.",
+      "statsSummary": "",
+      "statsEvidence": "",
+      "bookingCode": "QMDTS1P",
+      "shareLink": "https://wa.me/?text=This%20is%20my%20latest%20betPawa%20bet.%20Think%20it%20could%20win%3F%20Bet%20on%20it%20with%20me%20https%3A%2F%2Fwww.betpawa.co.tz%3FbookingCode%3DQMDTS1P",
+      "status": "pending",
+      "score": null,
+      "actualMarket": null,
+      "selectionResult": null
+    },
+    {
+      "id": "2027-01-02:liverpool fc:coventry city",
+      "date": "2027-01-02",
+      "home": "Liverpool FC",
+      "away": "Coventry City",
+      "market": "1",
+      "selectedOdds": "1.26",
+      "odds": {
+        "home": "1.26",
+        "draw": "7.50",
+        "away": "10.67"
+      },
+      "competition": "Football / England / Premier League",
+      "kickoff": "6:00 pm Sat 02/01",
+      "note": "Uteuzi wa ushindi wa nyumbani (market 1) kwa kuwa odds zake zimesimama kwenye 1.26, ambazo zinakidhi kigezo cha angalau 1.25. Hii ni tathmini ya AI inayohitaji kupitiwa na mwanadamu.",
+      "statsSummary": "",
+      "statsEvidence": "",
+      "bookingCode": "QMDTS1P",
+      "shareLink": "https://wa.me/?text=This%20is%20my%20latest%20betPawa%20bet.%20Think%20it%20could%20win%3F%20Bet%20on%20it%20with%20me%20https%3A%2F%2Fwww.betpawa.co.tz%3FbookingCode%3DQMDTS1P",
+      "status": "pending",
+      "score": null,
+      "actualMarket": null,
+      "selectionResult": null
     }
   ],
   "runs": [
+    {
+      "id": "53281630766",
+      "date": "2027-01-02",
+      "status": "success",
+      "matchesCount": 2,
+      "error": null,
+      "aiScoreError": "AiScore is showing security verification; result checks were skipped.",
+      "runUrl": "https://github.com/kastory2/Ai-betsli/actions/runs/53281630766"
+    },
     {
       "id": "53127740531",
       "date": "2027-01-01",
